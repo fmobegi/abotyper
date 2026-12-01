@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Fixed`
 
+- Clair3's calls are used for samples close to the reference: Clair3 writes no gVCF when it stops early (no candidate for its full-alignment step, for example A1/A1 or homozygous O.01.01), and these samples were typed from the BAM pileup alone. `ABOTYPERCORE_CLAIR2METRICS` now reads Clair3's VCF when there is no gVCF, and the run-time warnings and the "Clair3 failed for every sample" check look for the VCF.
 - The AWS full-test launch config loads `nf-schema@2.7.3` next to `nf-slack`, so the plugin version is no longer dropped (nf-core/tools#4487) ([#86](https://github.com/nf-core/abotyper/pull/86)).
 
 ## v1.0.0 - [2026-11-30]

@@ -69,12 +69,21 @@ workflow VARIANTS_QUANTIFICATION {
         ch_fai.map { meta1, fai -> [meta1, fai] }.first(), // convert to value channel
     )
 
-    // CLAIR3 runs with errorStrategy 'ignore': say so at run time when a sample gets no gVCF.
+    // CLAIR3 runs with errorStrategy 'ignore': say so at run time when Clair3 failed for a sample (no VCF).
     // (Such samples are still typed from the BAM pileup by ABOTYPERCORE_PILEUP2METRICS, and flagged REVIEW.)
     ch_bam_bai
-        .join(CLAIR3.out.gvcf, by: 0, remainder: true)
+        .join(CLAIR3.out.vcf, by: 0, remainder: true)
         .filter { row -> row[3] == null }
-        .subscribe { row -> log.warn "Clair3 produced no gVCF for sample '${row[0].id}': relying on the BAM pileup alone (flagged REVIEW)" }
+        .subscribe { row -> log.warn "Clair3 produced no VCF for sample '${row[0].id}': relying on the BAM pileup alone (flagged REVIEW)" }
+
+    // Clair3 calls for ABOTYPERCORE_CLAIR2METRICS: the gVCF, or else the VCF. Clair3 writes no gVCF (and no phased
+    // VCF) when it stops early, which it does when a sample has no candidate for its full-alignment step: a sample
+    // with no or few differences from NG_006669.2 (the ABO*A1.01 reference), such as A1/A1 or O.01.01 homozygous.
+    // Its VCF still holds the calls it made; panel positions it has no record for are filled from the BAM pileup.
+    ch_clair3_calls = CLAIR3.out.vcf
+        .join(CLAIR3.out.gvcf, by: 0, remainder: true)
+        .filter { _meta, vcf, _gvcf -> vcf != null }
+        .map { meta, vcf, gvcf -> [meta, gvcf ?: vcf] }
 
     //
     // MODULE: ABOTYPERCORE_PANELTOBED
@@ -84,10 +93,10 @@ workflow VARIANTS_QUANTIFICATION {
     //
     // MODULE: ABOTYPERCORE_CLAIR2METRICS
     //
-    // Converts Clair3's gVCF into HAPLOSCAN-format metrics, replacing
+    // Converts Clair3's gVCF (or its VCF, see ch_clair3_calls) into HAPLOSCAN-format metrics, replacing
     // HAPLOSCAN as the ABOTYPERCORE_PREDICTPHENOTYPE (abotyper-predict-phenotype) input.
     ABOTYPERCORE_CLAIR2METRICS(
-        CLAIR3.out.gvcf,
+        ch_clair3_calls,
         panel_file,
     )
 

@@ -133,14 +133,14 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 
 - `per_sample_processing/<sample>/clair3/`
   - `<sample>_clair3.merge_output.vcf.gz`: Clair3's PASS-filtered small-variant calls.
-  - `<sample>_clair3.merge_output.gvcf.gz`: Clair3's gVCF, including non-variant reference blocks.
+  - `<sample>_clair3.merge_output.gvcf.gz`: Clair3's gVCF, including non-variant reference blocks (see the note below on samples close to the reference).
   - `<sample>_clair3.phased_merge_output.vcf.gz`: Clair3's phased small-variant calls (GT and PS tags).
   - `<sample>_norm.vcf.gz`: the Clair3 calls normalised with bcftools norm.
   - `<sample>.panel.vcf.gz` and `<sample>.panel.tsv`: the normalised calls restricted to the ABO panel positions, and a flat table of the same, for manual review.
   - Each `.vcf.gz` has a `.tbi` index.
 - `per_sample_processing/<sample>/clair2metrics/`
   - `<sample>.AlignmentStatistics.tsv`: per-position nucleotide frequencies and depth, from Clair3, with positions Clair3 had no evidence for filled from the BAM pileup.
-  - `<sample>.clair3.AlignmentStatistics.tsv`: the same per-position table from the Clair3 gVCF alone.
+  - `<sample>.clair3.AlignmentStatistics.tsv`: the same per-position table from the Clair3 calls alone.
   - `<sample>.Haplotypes.tsv`: haplotype table built from Clair3's phased calls (phase-set allele depths, not per-read observations).
   - `<sample>.pileup_metrics.tsv`: the same per-position table from the BAM pileup alone.
   - `<sample>.concordance.tsv`: Clair3 and the BAM pileup compared at every panel position.
@@ -148,7 +148,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 
 </details>
 
-These files exist for the samples `--clair3_mode` sends to the per-position caller (every sample by default). Clair3 (`--gvcf --enable_phasing`, restricted to the ABO exon 2-7 region) calls small variants from the aligned BAM. `abotyper-clair2metrics` and `abotyper-clair2haplotypes` (modules `ABOTYPERCORE_CLAIR2METRICS` and `ABOTYPERCORE_CLAIR2HAPLOTYPES`) convert its gVCF and phased VCF into per-position frequencies and a haplotype table. An independent pileup of the BAM (nf-core `samtools/mpileup`) is the second line of evidence: `abotyper-pileup2metrics` (`ABOTYPERCORE_PILEUP2METRICS`) combines the two, fills positions Clair3 had no evidence for, and records where they disagree.
+These files exist for the samples `--clair3_mode` sends to the per-position caller (every sample by default). Clair3 (`--gvcf --enable_phasing`, restricted to the ABO exon 2-7 region) calls small variants from the aligned BAM. `abotyper-clair2metrics` and `abotyper-clair2haplotypes` (modules `ABOTYPERCORE_CLAIR2METRICS` and `ABOTYPERCORE_CLAIR2HAPLOTYPES`) convert its gVCF and phased VCF into per-position frequencies and a haplotype table. Clair3 writes no gVCF and no phased VCF when it stops early, which it does for a sample with no or few differences from NG_006669.2 (the ABO\*A1.01 reference), such as A1/A1 or a homozygous O.01.01; the per-position table is then built from its VCF, and there is no Clair3 haplotype table. An independent pileup of the BAM (nf-core `samtools/mpileup`) is the second line of evidence: `abotyper-pileup2metrics` (`ABOTYPERCORE_PILEUP2METRICS`) combines the two, fills positions Clair3 had no evidence for, and records where they disagree.
 
 ### ABO typing
 

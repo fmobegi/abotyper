@@ -136,10 +136,10 @@ workflow ABOTYPER {
     ch_position_input
         .filter { meta, _bam, _bai -> meta.control != 'negative' }
         .count()
-        .combine(VARIANTS_QUANTIFICATION.out.clair3_gvcf.count())
-        .subscribe { n_samples, n_gvcf ->
-            if (n_samples > 0 && n_gvcf == 0) {
-                error("Clair3 produced no gVCF for any of the ${n_samples} samples sent to it (--clair3_mode), so none could use Clair3 evidence. Check the CLAIR3 task logs and the Clair3 model settings (--clair3_model, --clair3_model_path, --clair3_model_url).")
+        .combine(VARIANTS_QUANTIFICATION.out.clair3_vcf.count())
+        .subscribe { n_samples, n_vcf ->
+            if (n_samples > 0 && n_vcf == 0) {
+                error("Clair3 produced no VCF for any of the ${n_samples} samples sent to it (--clair3_mode), so none could use Clair3 evidence. Check the CLAIR3 task logs and the Clair3 model settings (--clair3_model, --clair3_model_path, --clair3_model_url).")
             }
         }
 
