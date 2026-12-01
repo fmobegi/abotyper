@@ -1,0 +1,2 @@
+sample	reads_aligned	reads_typed	allele_1	allele_2	genotype	phenotype	status	loglik	margin	alt_pair	tied_pairs	reads_a_b	minor_allele_share	unexplained_share	chimera_share	third_allele	novel_variants	haplotype_mismatches	flags	notes
+ABO_AB_barcode02	200	200	ABO*A1.01	ABO*B.01	AB	A1B	PASS	-1780.34	223.83	ABO*A1.01/ABO*O.01.41	1	104/96	0.48	0.0	0.0					

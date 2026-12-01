@@ -5,6 +5,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## v1.1.0dev - [unreleased]
 
+### `Added`
+
+- Read-level typing (`abotyper-readtyper`, module `ABOTYPERCORE_READTYPER`) on every sample: the ISBT allele pair that best explains all reads, with likelihood margin, allele balance, foreign and chimeric reads, and a consensus per haplotype. It is the primary call; the per-position caller (Clair3 + BAM pileup) is the second line of evidence, and a disagreement sends the sample to REVIEW.
+- `--clair3_mode always|review|off`: which samples also get the per-position caller (`review`: only samples the read-level typer does not PASS).
+- `--filter_reads` (`--min_read_length`, `--min_read_quality`): optional read filter before alignment, with the nf-core `chopper` module.
+- Samplesheet column `expected`: the genotype a positive control must type as.
+- Per-sample read-level files in `per_sample_processing/<sample>/read_typing/`; run-level `ABO_novel_variants.tsv` and `ABO_readtyping_mqc.tsv` (MultiQC); evidence columns `PrimaryMethod`, `MethodAgreement`, `Margin`, `AlleleBalance` and `PositionQC`; possible contamination sources named from the other samples of the run.
+
 ### `Fixed`
 
 - The AWS full-test launch config loads `nf-schema@2.7.3` next to `nf-slack`, so the plugin version is no longer dropped (nf-core/tools#4487) ([#86](https://github.com/nf-core/abotyper/pull/86)).

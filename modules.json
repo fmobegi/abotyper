@@ -25,6 +25,11 @@
                         "git_sha": "3ed7dbab112fa8802f0affff345b8fa2ac935e5c",
                         "installed_by": ["modules"]
                     },
+                    "chopper": {
+                        "branch": "master",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": ["modules"]
+                    },
                     "clair3": {
                         "branch": "master",
                         "git_sha": "26158711fff073dc363a93d192962119b5dec21e",

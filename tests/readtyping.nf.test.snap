@@ -1,0 +1,82 @@
+{
+    "versions_review": {
+        "content": [
+            {
+                "ABOTYPERCORE_AGGREGATE": {
+                    "abotyper-core": "0.4.1"
+                },
+                "ABOTYPERCORE_PANELTOBED": {
+                    "abotyper-core": "0.4.1"
+                },
+                "ABOTYPERCORE_READTYPER": {
+                    "abotyper-core": "0.4.1"
+                },
+                "CHOPPER": {
+                    "chopper": "0.14.1",
+                    "pigz": 2.8
+                },
+                "MINIMAP2_ALIGN": {
+                    "minimap2": "2.30-r1287"
+                },
+                "NANOPLOT": {
+                    "NanoPlot": "1.48.0"
+                },
+                "SAMTOOLS_COVERAGE": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_FLAGSTAT": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_STATS": {
+                    "samtools": 1.25
+                },
+                "Workflow": {
+                    "nf-core/abotyper": "v1.1.0dev"
+                }
+            }
+        ],
+        "timestamp": "2026-12-01T11:26:16.429441367",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.10.5"
+        }
+    },
+    "versions_off": {
+        "content": [
+            {
+                "ABOTYPERCORE_AGGREGATE": {
+                    "abotyper-core": "0.4.1"
+                },
+                "ABOTYPERCORE_PANELTOBED": {
+                    "abotyper-core": "0.4.1"
+                },
+                "ABOTYPERCORE_READTYPER": {
+                    "abotyper-core": "0.4.1"
+                },
+                "MINIMAP2_ALIGN": {
+                    "minimap2": "2.30-r1287"
+                },
+                "NANOPLOT": {
+                    "NanoPlot": "1.48.0"
+                },
+                "SAMTOOLS_COVERAGE": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_FLAGSTAT": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_STATS": {
+                    "samtools": 1.25
+                },
+                "Workflow": {
+                    "nf-core/abotyper": "v1.1.0dev"
+                }
+            }
+        ],
+        "timestamp": "2026-12-01T11:24:44.379710544",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.10.5"
+        }
+    }
+}

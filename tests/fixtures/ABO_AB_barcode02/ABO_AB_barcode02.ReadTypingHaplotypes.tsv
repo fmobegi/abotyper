@@ -1,0 +1,3 @@
+sample	haplotype	allele	reads	isbt_exact_matches	nearest_isbt	nearest_mismatches	sites_called	allele_mismatches	novel_variants	note
+ABO_AB_barcode02	1	ABO*A1.01	104	ABO*A1.01,ABO*AW.13	ABO*A1.01	0	134			
+ABO_AB_barcode02	2	ABO*B.01	96	ABO*B.01	ABO*B.01	0	134			

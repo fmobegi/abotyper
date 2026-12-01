@@ -42,6 +42,12 @@
                     "ABO_evidence_summary_mqc.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "6": [
+                    "ABO_readtyping_mqc.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "7": [
+                    "ABO_novel_variants.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "8": [
                     [
                         "ABOTYPERCORE_AGGREGATE",
                         "abotyper-core",
@@ -57,8 +63,14 @@
                 "mqc": [
                     "ABO_evidence_summary_mqc.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
+                "novel_variants": [
+                    "ABO_novel_variants.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
                 "qc": [
                     "ABO_run_qc.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "readtyping_mqc": [
+                    "ABO_readtyping_mqc.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "txt": [
                     "ABO_result.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
@@ -75,10 +87,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-13T23:39:52.994250766",
+        "timestamp": "2026-12-01T10:21:18.207819359",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.10.6"
+            "nextflow": "26.10.5"
         }
     }
 }

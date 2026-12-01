@@ -1,4 +1,4 @@
-# Generated from modules/local/abotypercore/predictphenotype/.conda-lock/linux_amd64-bd-b514d32455c1eab3_1.txt
+# Generated from modules/local/abotypercore/readtyper/.conda-lock/linux_amd64-bd-b514d32455c1eab3_1.txt
 # platform: linux-64
 @EXPLICIT
 https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda#a9f577daf3de00bca7c3c76c0ecbd1de

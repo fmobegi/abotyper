@@ -48,7 +48,9 @@ nextflow_workflow {
                 input[6] = channel.of(
                     [ meta,  file("\$p/alignment/ABO_AB_barcode02.flagstat", checkIfExists: true) ],
                     [ meta2, file("\$s/ABO_NOHAP.flagstat", checkIfExists: true) ])
-                input[7] = []  // panel bundled with abotyper-core
+                input[7] = channel.empty()  // no read-level typing
+                input[8] = channel.empty()
+                input[9] = []  // panel bundled with abotyper-core
                 """
             }
         }
@@ -56,15 +58,57 @@ nextflow_workflow {
         then {
             def samples = path(workflow.out.samples[0]).readLines()
             def typing  = path(workflow.out.abo_results[0]).readLines()
+            def hap_col = samples[0].split('\t', -1).toList().indexOf('haplotypes')
             assertAll(
                 { assert workflow.success },
                 // one row per sample; ABO_NOHAP has an empty haplotypes cell
                 { assert samples.size() == 3 },
-                { assert samples.find { line -> line.startsWith('ABO_NOHAP\t') }.split('\t', -1)[5] == '' },
+                { assert samples.find { line -> line.startsWith('ABO_NOHAP\t') }.split('\t', -1)[hap_col] == '' },
                 // both samples are typed
                 { assert typing.any { line -> line.contains('ABO_AB') } },
                 { assert typing.any { line -> line.contains('ABO_NOHAP') } },
                 { assert snapshot(samples, typing).match() }
+            )
+        }
+    }
+
+    test("abo_phenotype_prediction - read-level typing only (--clair3_mode off)") {
+
+        when {
+            workflow {
+                """
+                def meta = [ id:'ABO_AB_barcode02' ]
+                def d    = "\${params.pipelines_testdata_base_path}abotyper/abotyper/per_sample_processing/ABO_AB_barcode02/alignment"
+                def r    = "$projectDir/tests/fixtures/ABO_AB_barcode02"
+                input[0] = channel.empty()   // no per-position typing
+                input[1] = channel.of([ meta, file("\$d/ABO_AB_barcode02.coverage.txt", checkIfExists: true) ])
+                input[2] = channel.empty()
+                input[3] = channel.empty()
+                input[4] = channel.empty()
+                input[5] = channel.empty()
+                input[6] = channel.of([ meta, file("\$d/ABO_AB_barcode02.flagstat", checkIfExists: true) ])
+                input[7] = channel.of([ meta, file("\$r/ABO_AB_barcode02.ReadTyping.tsv", checkIfExists: true) ])
+                input[8] = channel.of([ meta, file("\$r/ABO_AB_barcode02.ReadTypingHaplotypes.tsv", checkIfExists: true) ])
+                input[9] = []  // panel bundled with abotyper-core
+                """
+            }
+        }
+
+        then {
+            def lines = path(workflow.out.abo_results[0]).readLines()
+            def hdr   = lines[1].split('\t') as List
+            def row   = lines[2].split('\t', -1) as List
+            def col   = { name -> row[hdr.indexOf(name)] }
+            assertAll(
+                { assert workflow.success },
+                { assert workflow.out.abo_results.size() == 1 },
+                // the read-level call is reported on its own, with its evidence columns
+                { assert col('Genotype') == 'AB' },
+                { assert col('PrimaryMethod') == 'read-level' },
+                { assert col('MethodAgreement') == 'position caller not run' },
+                { assert col('EvidenceBasis') == 'read-level only' },
+                { assert workflow.out.readtyping_mqc.size() == 1 },
+                { assert workflow.out.novel_variants.size() == 1 }
             )
         }
     }
@@ -86,7 +130,9 @@ nextflow_workflow {
                 input[4] = channel.of([ meta, file("\$p/clair2metrics/ABO_AB_barcode02.concordance.tsv", checkIfExists: true) ])
                 input[5] = channel.empty()
                 input[6] = channel.of([ meta, file("\$p/alignment/ABO_AB_barcode02.flagstat", checkIfExists: true) ])
-                input[7] = []  // panel bundled with abotyper-core
+                input[7] = channel.empty()  // no read-level typing
+                input[8] = channel.empty()
+                input[9] = []  // panel bundled with abotyper-core
                 """
             }
         }
