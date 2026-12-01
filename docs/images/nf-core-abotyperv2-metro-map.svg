@@ -276,7 +276,7 @@
          font-weight="400"
          fill="#111111"
          id="text19">Samplesheet</text><line
-         x1="660"
+transform="translate(-60,0)"          x1="660"
          y1="250"
          x2="660"
          y2="364"
@@ -284,14 +284,14 @@
          stroke-width="16"
          id="line34"
          style="stroke:#000000;stroke-opacity:1" /><circle
-         cx="660"
+transform="translate(-60,0)"          cx="660"
          cy="400"
          r="36"
          fill="#ffffff"
          stroke="#000000"
          stroke-width="13"
          id="circle19" /><text
-         x="660"
+transform="translate(-60,0)"          x="660"
          y="495"
          text-anchor="middle"
          font-size="40px"
@@ -403,29 +403,29 @@
          font-weight="400"
          fill="#111111"
          id="text28">coverage</text><rect
-         x="626"
+transform="translate(-60,0)"          x="626"
          y="242"
          width="68"
          height="14"
          fill="#000000"
          id="rect34" /><path
-         d="m 595,55 h 96 l 34,34 V 205 H 595 Z"
+transform="translate(-60,0)"          d="m 595,55 h 96 l 34,34 V 205 H 595 Z"
          fill="#ffffff"
          stroke="#000000"
          stroke-width="9"
          stroke-linejoin="round"
          id="path34" /><path
-         d="m 691,55 v 34 h 34"
+transform="translate(-60,0)"          d="m 691,55 v 34 h 34"
          fill="#000000"
          id="path35" /><rect
-         x="598"
+transform="translate(-60,0)"          x="598"
          y="126"
          width="124"
          height="52"
          rx="10"
          fill="#000000"
          id="rect35" /><text
-         x="660"
+transform="translate(-60,0)"          x="660"
          y="164"
          text-anchor="middle"
          font-size="32px"
@@ -563,18 +563,18 @@
        stroke-width="16"
        id="line3"
        style="stroke:#791079;stroke-opacity:1" /><path
-       d="m 3550,400 a 90,90 0 0 1 90,90 v 942 a 106,106 0 0 1 -106,106 H 2350"
+       d="m 3550,400 a 90,90 0 0 1 90,90 v 950 a 106,106 0 0 1 -106,106 H 2350"
        fill="none"
        stroke="#3F2B29"
        stroke-width="16"
        id="path3"
        style="stroke:#24b064;stroke-opacity:1" /><path
-       d="m 3534,800 a 90,90 0 0 1 90,90 v 542 a 90,90 0 0 1 -90,90 H 2350"
+       d="m 3534,800 a 74,74 0 0 1 74,74 v 566 a 74,74 0 0 1 -74,74 H 2350"
        fill="none"
        stroke="#AE63FA"
        stroke-width="16"
        id="path4"
-       style="stroke:#791079;stroke-opacity:1" /><line
+       style="stroke:#791079;stroke-opacity:1" /><path d="M 1800,600 H 3534 a 90,90 0 0 1 90,90 v 750 a 90,90 0 0 1 -90,90 H 2350" fill="none" stroke="#f2a900" stroke-width="16" id="path_readlevel" /><line
        x1="2350"
        y1="1530"
        x2="1238.1888"
@@ -619,21 +619,21 @@
          font-size="26px"
          font-weight="400"
          fill="#111111"
-         id="text8">pileup + full-</text><text
+         id="text8">pileup + full-alignment</text><text
          x="2000"
          y="560"
          text-anchor="middle"
          font-size="26px"
          font-weight="400"
          fill="#111111"
-         id="text9">alignment calling</text><text
+         id="text9">VCF; gVCF; phased</text><text
          x="2000"
          y="590"
          text-anchor="middle"
          font-size="26px"
          font-weight="400"
          fill="#111111"
-         id="text10">VCF; gVCF; phased</text><polygon
+         id="text10"></text><polygon
          points="2000,256 1970,216 2030,216 "
          fill="#000000"
          transform="translate(0,25.25024)"
@@ -926,7 +926,7 @@
          font-size="26px"
          font-weight="400"
          fill="#111111"
-         id="text57">Clair3 + pileup merge</text><text
+         id="text57">read-level + Clair3 + pileup</text><text
          x="2860"
          y="924"
          text-anchor="middle"
@@ -1389,7 +1389,7 @@
          y="1298.1588"
          font-size="37.2137px"
          id="text80"
-         style="stroke-width:1.28323">3. Parallel evidence: Clair3 and pileup</text><text
+         style="stroke-width:1.28323">3. Parallel evidence: read-level, Clair3, pileup</text><text
          x="-10.75402"
          y="1346.9215"
          font-size="37.2137px"
@@ -1409,81 +1409,81 @@
          x="60"
          y="1393"
          font-size="29px"
-         id="text83" /></g><g
+         id="text83" /></g><g id="g_readtyper"><circle cx="3200" cy="600" r="36" fill="#ffffff" stroke="#000000" stroke-width="13" /><text x="3200" y="688" text-anchor="middle" font-size="40px" font-weight="400" fill="#111111">READTYPER</text><text x="3200" y="722" text-anchor="middle" font-size="26px" font-weight="400" fill="#111111">read-level typing;</text><text x="3200" y="752" text-anchor="middle" font-size="26px" font-weight="400" fill="#111111">primary call</text></g><g
        transform="translate(0,500)"
        id="g88"><line
-         x1="1484"
+         x1="1319"
          y1="1458"
-         x2="1574"
+         x2="1409"
          y2="1458"
          stroke="#24B064"
          stroke-width="16"
          id="line81"
          style="stroke:#3d95fd;stroke-opacity:1" /><text
-         x="1594"
+         x="1429"
          y="1469"
          font-size="32px"
          id="text84">Reads alignments</text><line
-         x1="1087"
+         x1="940"
          y1="1458.3125"
-         x2="1177"
+         x2="1030"
          y2="1458.3125"
          stroke="#24B064"
          stroke-width="16"
          id="line81-4"
          style="stroke:#7b0101;stroke-opacity:1;fill:#1a1a1a;fill-opacity:1" /><text
-         x="1197"
+         x="1050"
          y="1469.3125"
          font-size="32px"
          id="text84-5">Long-read QC</text><line
-         x1="1924"
+         x1="2179"
          y1="1458"
-         x2="2014"
+         x2="2269"
          y2="1458"
          stroke="#3F2B29"
          stroke-width="16"
          id="line84"
          style="stroke:#24b064;stroke-opacity:1" /><text
-         x="2034"
+         x="2289"
          y="1469"
          font-size="32px"
          id="text85">Clair3</text><line
-         x1="2228"
+         x1="2440"
          y1="1458"
-         x2="2318"
+         x2="2530"
          y2="1458"
          stroke="#AE63FA"
          stroke-width="16"
          id="line85"
          style="stroke:#791079;stroke-opacity:1" /><text
-         x="2338"
+         x="2550"
          y="1469"
          font-size="32px"
          id="text86">SAMtools mpileup</text><line
-         x1="2650"
+         x1="2875"
          y1="1458"
-         x2="2740"
+         x2="2965"
          y2="1458"
          stroke="#F18046"
          stroke-width="16"
          id="line86"
          style="stroke:#fa6863;stroke-opacity:1" /><text
-         x="2760"
+         x="2985"
          y="1469"
          font-size="32px"
-         id="text87">Variant panel (abotyper-core)</text><line
-         x1="3250"
+         id="text87">Variant panel</text><line
+         x1="3245"
          y1="1458"
-         x2="3340"
+         x2="3335"
          y2="1458"
          stroke="#2457B0"
          stroke-width="16"
          id="line87"
          style="fill:#000080;stroke:#63e5e8;stroke-opacity:1" /><text
-         x="3360"
+         x="3355"
          y="1469"
          font-size="32px"
-         id="text88">Results and MultiQC</text></g><g
+         id="text88">Results and MultiQC</text><line x1="1751" y1="1458" x2="1841" y2="1458" stroke="#f2a900" stroke-width="16" id="line_readlevel" /><text x="1861" y="1469" font-size="32px" id="text_readlevel">Read-level typing</text></g><g
        transform="translate(510,-230)"
        id="g53"><line
          x1="1820"
@@ -1540,4 +1540,16 @@
          font-size="32px"
          font-weight="700"
          fill="#ffffff"
-         id="text53">YAML</text></g></g></svg>
+         id="text53">YAML</text></g>
+  <g id="g_chopper">
+    <circle id="circle_chopper" cx="735" cy="600" r="30" fill="#ffffff" stroke="#000000" stroke-width="10" stroke-dasharray="14,8" />
+    <text id="text_chopper" x="735" y="520" text-anchor="middle" font-size="36px" font-weight="400" fill="#111111">chopper</text>
+    <text id="text_chopper2" x="735" y="553" text-anchor="middle" font-size="24px" font-weight="400" fill="#111111">optional</text>
+  </g>
+  <g id="g_clair3mode">
+    <text id="text_clair3mode0" x="2010" y="880" text-anchor="middle" font-size="27px" font-weight="700" fill="#111111">--clair3_mode</text>
+    <text id="text_clair3mode1" x="2010" y="915" text-anchor="middle" font-size="27px" font-weight="400" fill="#111111">always | review | off</text>
+    <text id="text_clair3mode2" x="2010" y="950" text-anchor="middle" font-size="27px" font-weight="400" fill="#111111">picks the samples</text>
+    <text id="text_clair3mode3" x="2010" y="985" text-anchor="middle" font-size="27px" font-weight="400" fill="#111111">sent to Clair3 + pileup</text>
+  </g>
+</g></svg>

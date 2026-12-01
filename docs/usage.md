@@ -24,13 +24,13 @@ NTC,/path/to/NTC.fastq.gz,negative,95,
 POSCTRL,/path/to/POSCTRL.fastq.gz,positive,96,AO
 ```
 
-| Column    | Description                                                                                                                                                                                                                          |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `sample`  | Sample name, used in every result table: letters, digits, `.`, `_` and `-`. Without a `barcode` value, a trailing `_barcode<NN>` is reported as the barcode. See below.                                                              |
-| `fastq_1` | Path to the sample's demultiplexed Nanopore reads, with the extension `.fastq`, `.fq`, `.fastq.gz` or `.fq.gz`.                                                                                                                      |
-| `control` | Optional. `negative` for a no-template control, `positive` for a positive control, empty for a sample. Controls are only recognised from this column, never from the sample name.                                                    |
-| `barcode` | Optional. The barcode to report for the sample (`7`, `07` or `barcode07`). When it is given, the sample is reported under its full `sample` name; when it is empty, the barcode is taken from a trailing `_barcode<NN>` in the name. |
-| `expected` | Optional, for positive controls. The genotype the control must type as: a class (`AO`) or an ISBT allele pair (`ABO*A1.01/ABO*O.01.01`). A positive control typed as something else goes to REVIEW. |
+| Column     | Description                                                                                                                                                                                                                          |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `sample`   | Sample name, used in every result table: letters, digits, `.`, `_` and `-`. Without a `barcode` value, a trailing `_barcode<NN>` is reported as the barcode. See below.                                                              |
+| `fastq_1`  | Path to the sample's demultiplexed Nanopore reads, with the extension `.fastq`, `.fq`, `.fastq.gz` or `.fq.gz`.                                                                                                                      |
+| `control`  | Optional. `negative` for a no-template control, `positive` for a positive control, empty for a sample. Controls are only recognised from this column, never from the sample name.                                                    |
+| `barcode`  | Optional. The barcode to report for the sample (`7`, `07` or `barcode07`). When it is given, the sample is reported under its full `sample` name; when it is empty, the barcode is taken from a trailing `_barcode<NN>` in the name. |
+| `expected` | Optional, for positive controls. The genotype the control must type as: a class (`AO`) or an ISBT allele pair (`ABO*A1.01/ABO*O.01.01`). A positive control typed as something else goes to REVIEW.                                  |
 
 An [example samplesheet](../assets/samplesheet.csv) has been provided with the pipeline.
 
@@ -105,11 +105,11 @@ Every sample is typed from its BAM in up to two ways:
 
 `--clair3_mode` decides which samples also get the per-position caller:
 
-| Value | Per-position caller runs on | Use |
-| --- | --- | --- |
-| `always` (default) | every sample | validation, and runs where both lines of evidence are wanted |
-| `review` | samples the read-level typer sends to REVIEW or cannot call | routine runs: Clair3 only where it is needed |
-| `off` | no sample | fastest; read-level typing only |
+| Value              | Per-position caller runs on                                 | Use                                                          |
+| ------------------ | ----------------------------------------------------------- | ------------------------------------------------------------ |
+| `always` (default) | every sample                                                | validation, and runs where both lines of evidence are wanted |
+| `review`           | samples the read-level typer sends to REVIEW or cannot call | routine runs: Clair3 only where it is needed                 |
+| `off`              | no sample                                                   | fastest; read-level typing only                              |
 
 Where both ran, a sample whose two calls disagree goes to REVIEW. The read-level files are in `per_sample_processing/<sample>/read_typing/` (see the [output documentation](output.md#read-level-typing)).
 

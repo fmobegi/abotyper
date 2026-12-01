@@ -28,22 +28,25 @@ OUTDIR/
 │       │   ├── SAMPLE1_barcode01.coverage.txt
 │       │   ├── SAMPLE1_barcode01.flagstat
 │       │   └── SAMPLE1_barcode01.stats
-│       ├── clair3
-│       │   ├── SAMPLE1_barcode01_clair3.merge_output.gvcf.gz
-│       │   ├── SAMPLE1_barcode01_clair3.merge_output.vcf.gz
-│       │   └── SAMPLE1_barcode01_clair3.phased_merge_output.vcf.gz
 │       ├── read_typing
 │       │   ├── SAMPLE1_barcode01.ReadTyping.tsv
 │       │   └── SAMPLE1_barcode01.ReadTypingHaplotypes.tsv
-│       ├── clair2metrics
+│       ├── clair3                      (samples sent to the per-position caller, --clair3_mode)
+│       │   ├── SAMPLE1_barcode01_clair3.merge_output.gvcf.gz(.tbi)
+│       │   ├── SAMPLE1_barcode01_clair3.merge_output.vcf.gz(.tbi)
+│       │   ├── SAMPLE1_barcode01_clair3.phased_merge_output.vcf.gz(.tbi)
+│       │   ├── SAMPLE1_barcode01_norm.vcf.gz(.tbi)
+│       │   ├── SAMPLE1_barcode01.panel.vcf.gz(.tbi)
+│       │   └── SAMPLE1_barcode01.panel.tsv
+│       ├── clair2metrics               (as clair3)
 │       │   ├── SAMPLE1_barcode01.AlignmentStatistics.tsv
 │       │   ├── SAMPLE1_barcode01.clair3.AlignmentStatistics.tsv
 │       │   ├── SAMPLE1_barcode01.Haplotypes.tsv
 │       │   ├── SAMPLE1_barcode01.concordance.tsv
 │       │   ├── SAMPLE1_barcode01.evidence_status.tsv
 │       │   └── SAMPLE1_barcode01.pileup_metrics.tsv
-│       ├── SAMPLE1_barcode01.ABOPhenotype.txt
-│       └── SAMPLE1_barcode01.log.txt
+│       ├── SAMPLE1_barcode01.ABOPhenotype.txt   (as clair3)
+│       └── SAMPLE1_barcode01.log.txt            (as clair3)
 ├── pipeline_info
 │   ├── abo_variant_panel.bed
 │   ├── abotyper_software_mqc_versions.yml

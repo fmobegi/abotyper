@@ -39,19 +39,22 @@ ABO sequences were acquired from the NCBI RefSeq and dbRBC databases:
 > [!NOTE]
 > If you are new to Nextflow and nf-core, please refer to [this page](https://nf-co.re/docs/get_started/environment_setup/overview) on how to set-up Nextflow. Make sure to [test your setup](https://nf-co.re/docs/get_started/run-your-first-pipeline) with `-profile test` before running the workflow on actual data.
 
-1. **Read quality control** - Quality assessment of the long-read input FASTQ files using NanoPlot ([`NANOPLOT`](modules/nf-core/nanoplot/))
-2. **Read alignment** - Align reads to a single combined ABO reference (NG_006669.2) using Minimap2 ([`MINIMAP2_ALIGN`](modules/nf-core/minimap2/align/))
-3. **Alignment statistics** - Generate comprehensive alignment metrics including coverage, flagstat, and detailed statistics:
+1. **Read quality control** - Quality assessment of the long-read input FASTQ files using NanoPlot ([`NANOPLOT`](modules/nf-core/nanoplot/)). Samples with several FASTQ rows are merged first ([`CAT_FASTQ`](modules/nf-core/cat/fastq/))
+2. **Read filtering (optional)** - With `--filter_reads`, drop reads shorter than `--min_read_length` or with a mean quality below `--min_read_quality` before alignment using chopper ([`CHOPPER`](modules/nf-core/chopper/))
+3. **Read alignment** - Align reads to a single combined ABO reference (NG_006669.2) using Minimap2 ([`MINIMAP2_ALIGN`](modules/nf-core/minimap2/align/))
+4. **Alignment statistics** - Generate comprehensive alignment metrics including coverage, flagstat, and detailed statistics:
    - Coverage analysis ([`SAMTOOLS_COVERAGE`](modules/nf-core/samtools/coverage/))
    - Flagstat metrics ([`SAMTOOLS_FLAGSTAT`](modules/nf-core/samtools/flagstat/))
    - Detailed statistics ([`SAMTOOLS_STATS`](modules/nf-core/samtools/stats/))
-4. **Variant calling** - Call small variants (with phasing) directly from the aligned BAM using Clair3 ([`CLAIR3`](modules/nf-core/clair3/))
-5. **Variant quantification** - Convert Clair3's gVCF and phased VCF into per-position allele frequencies and per-read-equivalent haplotypes ([`ABOTYPERCORE_CLAIR2METRICS`](modules/local/abotypercore/clair2metrics/), [`ABOTYPERCORE_CLAIR2HAPLOTYPES`](modules/local/abotypercore/clair2haplotypes/))
-6. **Independent BAM pileup** - Count bases at every panel position directly from the aligned BAM, as a second line of evidence (nf-core [`samtools/mpileup`](modules/nf-core/samtools/mpileup/))
-7. **Evidence combination** - Compare Clair3 and the BAM pileup at every panel position, fill positions Clair3 had no evidence for, and flag disagreement ([`ABOTYPERCORE_PILEUP2METRICS`](modules/local/abotypercore/pileup2metrics/))
-8. **SNP extraction** - Extract and analyze ABO-relevant single nucleotide variants using the panel-driven coordinate system ([`ABOTYPERCORE_PREDICTPHENOTYPE`](modules/local/abotypercore/predictphenotype/))
-9. **Phenotype prediction** - Predict ABO blood group phenotype from combined SNP and haplotype patterns, with ISBT-style allele names and QC flags ([`ABOTYPERCORE_AGGREGATE`](modules/local/abotypercore/aggregate/))
-10. **Quality control reporting** - Compile a QC report with read, alignment and evidence metrics ([`MULTIQC`](modules/nf-core/multiqc/))
+5. **Read-level typing** - Score every read against the ISBT ABO alleles and call the allele pair that best explains all reads, with a consensus per haplotype; this is the primary call, made for every sample ([`ABOTYPERCORE_READTYPER`](modules/local/abotypercore/readtyper/))
+6. **Per-position typing** - For the samples `--clair3_mode` selects (`always`: every sample, the default; `review`: samples the read-level typer did not PASS; `off`: none):
+   - Call small variants (with phasing) from the aligned BAM using Clair3 ([`CLAIR3`](modules/nf-core/clair3/))
+   - Convert Clair3's gVCF and phased VCF into per-position allele frequencies and haplotypes ([`ABOTYPERCORE_CLAIR2METRICS`](modules/local/abotypercore/clair2metrics/), [`ABOTYPERCORE_CLAIR2HAPLOTYPES`](modules/local/abotypercore/clair2haplotypes/))
+   - Count bases at every panel position directly from the aligned BAM, as a second line of evidence (nf-core [`samtools/mpileup`](modules/nf-core/samtools/mpileup/))
+   - Compare Clair3 and the BAM pileup at every panel position, fill positions Clair3 had no evidence for, and flag disagreement ([`ABOTYPERCORE_PILEUP2METRICS`](modules/local/abotypercore/pileup2metrics/))
+   - Extract the ABO-relevant variants using the panel-driven coordinate system ([`ABOTYPERCORE_PREDICTPHENOTYPE`](modules/local/abotypercore/predictphenotype/))
+7. **Phenotype prediction** - Combine the read-level and per-position calls into the ABO phenotype, genotype and ISBT-style allele names, with QC flags; a disagreement between the two sends the sample to REVIEW ([`ABOTYPERCORE_AGGREGATE`](modules/local/abotypercore/aggregate/))
+8. **Quality control reporting** - Compile a QC report with read, alignment, read-level typing and evidence metrics ([`MULTIQC`](modules/nf-core/multiqc/))
 
 The pipeline uses NG_006669.2 (RefSeqGene, LRG_792) as a single combined ABO reference. Variant marker positions and coordinate calibration are defined in the variant panel bundled with [abotyper-core](https://github.com/fmobegi/abotyper-core) (`abotyper_core/data/abo_variant_panel.yaml`); pass your own with `--abo_panel`.
 
@@ -63,6 +66,7 @@ The pipeline makes use of the following core dependencies:
 | -------------- | --------------- | --------------------------------- |
 | **Core Tools** |                 |                                   |
 | nanoplot       | 1.48.0          | long-read quality control         |
+| chopper        | 0.14.1          | optional read filter              |
 | minimap2       | 2.30            | long-read alignment               |
 | samtools       | 1.23            | BAM sort, index, alignment QC     |
 | clair3         | 2.0.5           | variant calling, phasing          |
@@ -75,7 +79,7 @@ The typing steps are the [abotyper-core](https://github.com/fmobegi/abotyper-cor
 
 ## Required input files structure
 
-The samplesheet has one row per sample, with the columns `sample` and `fastq_1` (the sample's Nanopore reads), and the optional columns `control` and `barcode` (see [usage](docs/usage.md)).
+The samplesheet has one row per sample, with the columns `sample` and `fastq_1` (the sample's Nanopore reads), and the optional columns `control`, `barcode` and `expected` (the genotype a positive control must type as; see [usage](docs/usage.md)).
 Sample names and barcodes come from the samplesheet, not from file names. The `sample` name is used in every result table and may contain letters, digits, `.`, `_` and `-`. The `barcode` column sets the barcode reported for the sample (`7`, `07` or `barcode07`). Without it, a name ending in `_barcode<digits>` is reported with that barcode (`S1_barcode07` is sample `S1`, barcode 07); any other name is reported whole, with `barcode00`.
 
 Here are a few examples of sample names:
@@ -124,7 +128,7 @@ nextflow run nf-core/abotyper \
 
 ## Output
 
-For each sample, the pipeline aligns reads once against a single combined ABO reference (NG_006669.2, spanning exons 2-7) and generates `BAM` files, `BAM metrics`, and per-position variant statistics.
+For each sample, the pipeline aligns reads once against a single combined ABO reference (NG_006669.2, spanning exons 2-7) and generates `BAM` files, `BAM metrics`, a read-level typing table and, for the samples `--clair3_mode` sends to the per-position caller, Clair3 calls and per-position variant statistics.
 
 The output directory generated by this `Nextflow` pipeline will look something like this:
 
@@ -135,6 +139,8 @@ OUTDIR/
 ├── ABO_results.log
 ├── ABO_run_qc.txt
 ├── ABO_evidence_summary_mqc.tsv
+├── ABO_readtyping_mqc.tsv
+├── ABO_novel_variants.tsv
 ├── final_export.csv
 ├── per_sample_processing
 │   └── SAMPLE1_barcode01
@@ -144,18 +150,25 @@ OUTDIR/
 │       │   ├── SAMPLE1_barcode01.coverage.txt
 │       │   ├── SAMPLE1_barcode01.flagstat
 │       │   └── SAMPLE1_barcode01.stats
-│       ├── clair3
-│       │   ├── SAMPLE1_barcode01_clair3.merge_output.gvcf.gz
-│       │   ├── SAMPLE1_barcode01_clair3.merge_output.vcf.gz
-│       │   └── SAMPLE1_barcode01_clair3.phased_merge_output.vcf.gz
-│       ├── clair2metrics
+│       ├── read_typing
+│       │   ├── SAMPLE1_barcode01.ReadTyping.tsv
+│       │   └── SAMPLE1_barcode01.ReadTypingHaplotypes.tsv
+│       ├── clair3                      (samples sent to the per-position caller, --clair3_mode)
+│       │   ├── SAMPLE1_barcode01_clair3.merge_output.gvcf.gz(.tbi)
+│       │   ├── SAMPLE1_barcode01_clair3.merge_output.vcf.gz(.tbi)
+│       │   ├── SAMPLE1_barcode01_clair3.phased_merge_output.vcf.gz(.tbi)
+│       │   ├── SAMPLE1_barcode01_norm.vcf.gz(.tbi)
+│       │   ├── SAMPLE1_barcode01.panel.vcf.gz(.tbi)
+│       │   └── SAMPLE1_barcode01.panel.tsv
+│       ├── clair2metrics               (as clair3)
 │       │   ├── SAMPLE1_barcode01.AlignmentStatistics.tsv
+│       │   ├── SAMPLE1_barcode01.clair3.AlignmentStatistics.tsv
 │       │   ├── SAMPLE1_barcode01.Haplotypes.tsv
 │       │   ├── SAMPLE1_barcode01.concordance.tsv
 │       │   ├── SAMPLE1_barcode01.evidence_status.tsv
 │       │   └── SAMPLE1_barcode01.pileup_metrics.tsv
-│       ├── SAMPLE1_barcode01.ABOPhenotype.txt
-│       └── SAMPLE1_barcode01.log.txt
+│       ├── SAMPLE1_barcode01.ABOPhenotype.txt   (as clair3)
+│       └── SAMPLE1_barcode01.log.txt            (as clair3)
 ├── pipeline_info
 │   ├── abo_variant_panel.bed
 │   ├── abotyper_software_mqc_versions.yml
@@ -177,9 +190,9 @@ OUTDIR/
         └── multiqc_report.html
 ```
 
-`ABO_result.xlsx` has three sheets: `Typing` (one row per sample with read, mapping and depth metrics, the evidence source, the ISBT-style typing result, phenotype, genotype, the variants detected, a depth check and QC status), `Variants` (one column per panel position with the call and depth, for example `A 50% (215x)`, `ref (215x)` or `no data`; the rare positions marked `report: detected` in the panel appear only when a sample carries them; the full pileup counts are in `ABO_result.txt`) and `About` (script, panel and ISBT-table versions and the research-use statement).
+`ABO_result.xlsx` has three sheets: `Typing` (one row per sample with read, mapping and depth metrics, the evidence source, the read-level call and its agreement with the per-position call, the ISBT-style typing result, phenotype, genotype, the variants detected, a depth check and QC status), `Variants` (one column per panel position with the call and depth, for example `A 50% (215x)`, `ref (215x)` or `no data`; the rare positions marked `report: detected` in the panel appear only when a sample carries them; the full pileup counts are in `ABO_result.txt`) and `About` (script, panel and ISBT-table versions and the research-use statement).
 
-A summary of the ABO typing results is provided in `final_export.csv`
+A summary of the ABO typing results is provided in `final_export.csv`. `ABO_readtyping_mqc.tsv` has the read-level typing per sample (also in the MultiQC report), and `ABO_novel_variants.tsv` lists coding variants that are not in the ISBT table, per haplotype.
 
 Feel free to raise an issue or reach out if you need any support getting this tool running, or with suggestions for improvement.
 
