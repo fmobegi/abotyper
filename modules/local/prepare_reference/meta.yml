@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: PREPARE_REFERENCE
+description: Strip Windows line endings from the reference FASTA and the Clair3 region BED, and index the cleaned FASTA with samtools faidx
+keywords:
+  - reference
+  - fasta
+  - faidx
+  - line endings
+tools:
+  - samtools:
+      description: Tools for manipulating next-generation sequencing data; faidx indexes a FASTA file
+      homepage: http://www.htslib.org/
+      documentation: http://www.htslib.org/doc/samtools-faidx.html
+      tool_dev_url: https://github.com/samtools/samtools
+      licence:
+        - "MIT"
+      identifier: biotools:samtools
+input:
+  - - meta:
+        type: map
+        description: Groovy Map with reference information, e.g. [ id:'NG_006669v2' ]
+    - fasta:
+        type: file
+        description: Reference FASTA, plain or gzipped, with LF or CRLF line endings
+        pattern: "*.{fa,fasta}{,.gz}"
+  - bed:
+      type: file
+      description: Optional Clair3 region BED ([] for none)
+      pattern: "*.bed"
+output:
+  fasta:
+    - - meta:
+          type: map
+          description: Groovy Map with reference information
+      - ${fasta.name - ~/\.gz$/}:
+          type: file
+          description: Plain FASTA with LF line endings
+          pattern: "*.{fa,fasta}"
+  fai:
+    - - meta:
+          type: map
+          description: Groovy Map with reference information
+      - ${fasta.name - ~/\.gz$/}.fai:
+          type: file
+          description: samtools faidx index of the cleaned FASTA
+          pattern: "*.fai"
+  bed:
+    - "*.bed":
+        type: file
+        description: Clair3 region BED with LF line endings (only when a BED was given)
+        pattern: "*.bed"
+  report:
+    - line_endings.txt:
+        type: file
+        description: Tab-separated file name and number of CR characters removed, one line per input file
+        pattern: "line_endings.txt"
+  versions_samtools:
+    - - ${task.process}:
+          type: string
+          description: Name of the process
+      - samtools:
+          type: string
+          description: Name of the tool
+      - samtools version | sed "1!d;s/.* //":
+          type: eval
+          description: The expression to obtain the version of samtools
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: Name of the process
+      - samtools:
+          type: string
+          description: Name of the tool
+      - samtools version | sed "1!d;s/.* //":
+          type: eval
+          description: The expression to obtain the version of samtools
+authors:
+  - "@fmobegi"
+maintainers:
+  - "@fmobegi"

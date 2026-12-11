@@ -30,8 +30,6 @@ workflow NFCORE_ABOTYPER {
     samplesheet // channel: samplesheet read in from --input
 
     main:
-    abo_reference_fai   = params.abo_reference_fai ? channel.fromPath(params.abo_reference_fai)
-        .map { ref -> [[id: ref.baseName], ref] } : channel.empty()
     abo_reference_fasta = params.abo_reference_fasta ? channel.fromPath(params.abo_reference_fasta)
         .map { ref -> [[id: ref.baseName], ref] } : channel.empty()
     // Clair3 model: a URL is downloaded, else a local model folder is staged, else the model bundled with Clair3 is used
@@ -49,7 +47,6 @@ workflow NFCORE_ABOTYPER {
 
     ABOTYPER(
         samplesheet,
-        abo_reference_fai,
         abo_reference_fasta,
         clair3_model,
         abo_panel,

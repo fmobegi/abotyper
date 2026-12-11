@@ -12,6 +12,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `--filter_reads` (`--min_read_length`, `--min_read_quality`): optional read filter before alignment, with the nf-core `chopper` module.
 - Samplesheet column `expected`: the genotype a positive control must type as.
 - Per-sample read-level files in `per_sample_processing/<sample>/read_typing/`; run-level `ABO_novel_variants.tsv` and `ABO_readtyping_mqc.tsv` (MultiQC); evidence columns `PrimaryMethod`, `MethodAgreement`, `Margin`, `AlleleBalance` and `PositionQC`; possible contamination sources named from the other samples of the run.
+- `PREPARE_REFERENCE` (local module): removes Windows line endings (CR) from the reference FASTA and the Clair3 region BED, and indexes the cleaned FASTA with `samtools faidx`. A reference with CRLF line endings, for example from a Git for Windows checkout with `core.autocrlf=true`, made the bundled `.fai` point at the wrong offsets, and Clair3 crashed in a random subset of samples. The run log warns when CR characters were removed. A gzipped FASTA is also accepted.
+- A warning when Clair3 produces no VCF for 10% or more of the samples sent to it: those samples are typed from the BAM pileup alone and sent to REVIEW, and failures in that many samples usually share one cause. (The run still stops when Clair3 fails for every sample.)
+- `.gitattributes`: text files are checked out with LF line endings on every platform.
+
+### `Removed`
+
+- `--abo_reference_fai`: the index is now built from the reference FASTA in each run, so it always matches it.
 
 ### `Fixed`
 

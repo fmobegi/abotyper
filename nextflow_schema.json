@@ -59,15 +59,6 @@
                     "help_text": "Defaults to `assets/refs/NG_006669v2.fasta` in the pipeline directory. The variant panel coordinates are NG_006669.2 coordinates; use `abotyper-calibrate-panel` from abotyper-core if you change the reference.",
                     "fa_icon": "fas fa-dna"
                 },
-                "abo_reference_fai": {
-                    "type": "string",
-                    "format": "file-path",
-                    "exists": true,
-                    "pattern": "^\\S+\\.fai$",
-                    "description": "Index (.fai) of the ABO reference FASTA.",
-                    "help_text": "Defaults to `assets/refs/NG_006669v2.fasta.fai` in the pipeline directory.",
-                    "fa_icon": "fas fa-list-ol"
-                },
                 "abo_panel": {
                     "type": "string",
                     "format": "file-path",

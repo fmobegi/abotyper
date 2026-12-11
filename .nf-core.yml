@@ -4,7 +4,6 @@ lint:
         - params.abo_clair3_region_bed
         - params.abo_panel
         - params.abo_reference_fasta
-        - params.abo_reference_fai
 nf_core_version: 4.2.2
 repository_type: pipeline
 template:

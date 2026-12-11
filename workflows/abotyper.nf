@@ -18,6 +18,7 @@ include { methodsDescriptionText  } from '../subworkflows/local/utils_nfcore_abo
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
 include { ABOTYPERCORE_READTYPER  } from '../modules/local/abotypercore/readtyper/main'
+include { PREPARE_REFERENCE       } from '../modules/local/prepare_reference/main'
 include { MINIMAP2_ALIGN_READS    } from '../subworkflows/local/minimap2_align_reads'
 include { PREDICTABOPHENOTYPE     } from '../subworkflows/local/predictabophenotype'
 include { VARIANTS_QUANTIFICATION } from '../subworkflows/local/variants_quantification'
@@ -32,7 +33,6 @@ include { VARIANTS_QC             } from '../subworkflows/local/variants_qc'
 workflow ABOTYPER {
     take:
     ch_samplesheet       // channel: samplesheet read in from --input
-    abo_reference_fai    // channel: fai from params.abo_reference_fai
     abo_reference_fasta  // channel: fasta from params.abo_reference_fasta
     clair3_model         // map: url (download), path (channel of a local model folder) or packaged (model name)
     abo_panel            // channel: path from params.abo_panel, or [] for the panel bundled with abotyper-core
@@ -42,6 +42,21 @@ workflow ABOTYPER {
 
     ch_versions = channel.empty()
     ch_multiqc_files = channel.empty()
+
+    //
+    // MODULE: PREPARE_REFERENCE - strip Windows line endings from the FASTA and the Clair3 region BED, and
+    // index the cleaned FASTA, so the .fai always matches the bytes the aligner and Clair3 read
+    //
+    PREPARE_REFERENCE(abo_reference_fasta, clair3_region_bed)
+    PREPARE_REFERENCE.out.report
+        .splitCsv(sep: '	')
+        .filter { _name, n_cr -> (n_cr as long) > 0 }
+        .subscribe { name, n_cr ->
+            log.warn("${name} had Windows line endings (${n_cr} CR characters); they were removed before use. Use LF line endings (for example dos2unix) to silence this warning.")
+        }
+    ch_ref_fasta = PREPARE_REFERENCE.out.fasta
+    ch_ref_fai = PREPARE_REFERENCE.out.fai
+    ch_region_bed = params.abo_clair3_region_bed ? PREPARE_REFERENCE.out.bed.collect() : channel.value([])
 
     //
     // MODULE: CAT_FASTQ
@@ -81,8 +96,8 @@ workflow ABOTYPER {
     //
     MINIMAP2_ALIGN_READS(
         ch_reads,
-        abo_reference_fasta,
-        abo_reference_fai,
+        ch_ref_fasta,
+        ch_ref_fai,
     )
     ch_multiqc_files = ch_multiqc_files.mix(
         MINIMAP2_ALIGN_READS.out.stats.map { _meta, stats -> stats },
@@ -124,7 +139,7 @@ workflow ABOTYPER {
         MINIMAP2_ALIGN_READS.out.fai,
         clair3_model,
         abo_panel,
-        clair3_region_bed,
+        ch_region_bed,
     )
 
     //
@@ -140,6 +155,12 @@ workflow ABOTYPER {
         .subscribe { n_samples, n_vcf ->
             if (n_samples > 0 && n_vcf == 0) {
                 error("Clair3 produced no VCF for any of the ${n_samples} samples sent to it (--clair3_mode), so none could use Clair3 evidence. Check the CLAIR3 task logs and the Clair3 model settings (--clair3_model, --clair3_model_path, --clair3_model_url).")
+            }
+            // A few failures can be odd libraries; failures in many samples usually share one cause
+            // (for example a reference with Windows line endings, which crashes Clair3 at random)
+            def n_failed = n_samples - n_vcf
+            if (n_failed > 0 && n_failed >= 0.1 * n_samples) {
+                log.warn("Clair3 produced no VCF for ${n_failed} of ${n_samples} samples; these were typed from the BAM pileup alone and sent to REVIEW. Failures in this many samples usually have one cause: check the CLAIR3 task logs.")
             }
         }
 
