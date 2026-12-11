@@ -18,8 +18,8 @@ nextflow_process {
                 def crlf_fasta = file("${outputDir}/crlf/NG_006669v2.fasta")
                 def crlf_bed = file("${outputDir}/crlf/abo_clair3_region.bed")
                 crlf_fasta.parent.mkdirs()
-                crlf_fasta.text = file("${projectDir}/assets/refs/NG_006669v2.fasta").text.replace('\n', '\r\n')
-                crlf_bed.text = file("${projectDir}/assets/refs/abo_clair3_region.bed").text.replace('\n', '\r\n')
+                crlf_fasta.text = file("${projectDir}/assets/refs/NG_006669v2.fasta").text.replace('\\n', '\\r\\n')
+                crlf_bed.text = file("${projectDir}/assets/refs/abo_clair3_region.bed").text.replace('\\n', '\\r\\n')
                 input[0] = [ [ id:'NG_006669v2' ], crlf_fasta ]
                 input[1] = [ crlf_bed ]
                 """

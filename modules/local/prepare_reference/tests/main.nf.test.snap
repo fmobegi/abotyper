@@ -1,0 +1,209 @@
+{
+    "reference - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "NG_006669v2"
+                        },
+                        "NG_006669v2.fasta:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "NG_006669v2"
+                        },
+                        "NG_006669v2.fasta.fai:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    
+                ],
+                "3": [
+                    "line_endings.txt:md5,dc61b66f2216d5c022e4462a4747af7b"
+                ],
+                "4": [
+                    [
+                        "PREPARE_REFERENCE",
+                        "samtools",
+                        "1.25"
+                    ]
+                ],
+                "bed": [
+                    
+                ],
+                "fai": [
+                    [
+                        {
+                            "id": "NG_006669v2"
+                        },
+                        "NG_006669v2.fasta.fai:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "fasta": [
+                    [
+                        {
+                            "id": "NG_006669v2"
+                        },
+                        "NG_006669v2.fasta:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "report": [
+                    "line_endings.txt:md5,dc61b66f2216d5c022e4462a4747af7b"
+                ],
+                "versions_samtools": [
+                    [
+                        "PREPARE_REFERENCE",
+                        "samtools",
+                        "1.25"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-12T01:19:10.560712185",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
+        }
+    },
+    "reference with Windows line endings": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "NG_006669v2"
+                        },
+                        "NG_006669v2.fasta:md5,7473a18433a8dd10f8343d737513c70a"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "NG_006669v2"
+                        },
+                        "NG_006669v2.fasta.fai:md5,f65564ccba561d3707a9557072d01c2d"
+                    ]
+                ],
+                "2": [
+                    "abo_clair3_region.bed:md5,7d6c96a7f14262a26e612fe6dcae75fe"
+                ],
+                "3": [
+                    "line_endings.txt:md5,6f7fc3ab629c0027911c12e330bbf726"
+                ],
+                "4": [
+                    [
+                        "PREPARE_REFERENCE",
+                        "samtools",
+                        "1.25"
+                    ]
+                ],
+                "bed": [
+                    "abo_clair3_region.bed:md5,7d6c96a7f14262a26e612fe6dcae75fe"
+                ],
+                "fai": [
+                    [
+                        {
+                            "id": "NG_006669v2"
+                        },
+                        "NG_006669v2.fasta.fai:md5,f65564ccba561d3707a9557072d01c2d"
+                    ]
+                ],
+                "fasta": [
+                    [
+                        {
+                            "id": "NG_006669v2"
+                        },
+                        "NG_006669v2.fasta:md5,7473a18433a8dd10f8343d737513c70a"
+                    ]
+                ],
+                "report": [
+                    "line_endings.txt:md5,6f7fc3ab629c0027911c12e330bbf726"
+                ],
+                "versions_samtools": [
+                    [
+                        "PREPARE_REFERENCE",
+                        "samtools",
+                        "1.25"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-12T01:46:56.145884826",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
+        }
+    },
+    "reference with LF line endings, no BED": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "NG_006669v2"
+                        },
+                        "NG_006669v2.fasta:md5,7473a18433a8dd10f8343d737513c70a"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "NG_006669v2"
+                        },
+                        "NG_006669v2.fasta.fai:md5,f65564ccba561d3707a9557072d01c2d"
+                    ]
+                ],
+                "2": [
+                    
+                ],
+                "3": [
+                    "line_endings.txt:md5,dc61b66f2216d5c022e4462a4747af7b"
+                ],
+                "4": [
+                    [
+                        "PREPARE_REFERENCE",
+                        "samtools",
+                        "1.25"
+                    ]
+                ],
+                "bed": [
+                    
+                ],
+                "fai": [
+                    [
+                        {
+                            "id": "NG_006669v2"
+                        },
+                        "NG_006669v2.fasta.fai:md5,f65564ccba561d3707a9557072d01c2d"
+                    ]
+                ],
+                "fasta": [
+                    [
+                        {
+                            "id": "NG_006669v2"
+                        },
+                        "NG_006669v2.fasta:md5,7473a18433a8dd10f8343d737513c70a"
+                    ]
+                ],
+                "report": [
+                    "line_endings.txt:md5,dc61b66f2216d5c022e4462a4747af7b"
+                ],
+                "versions_samtools": [
+                    [
+                        "PREPARE_REFERENCE",
+                        "samtools",
+                        "1.25"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-12T01:47:14.876809549",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
+        }
+    }
+}

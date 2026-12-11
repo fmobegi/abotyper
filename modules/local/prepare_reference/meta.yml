@@ -32,7 +32,7 @@ output:
     - - meta:
           type: map
           description: Groovy Map with reference information
-      - ${fasta.name - ~/\.gz$/}:
+      - ${fasta.toString().tokenize('/')[-1] - ~/\.gz$/}:
           type: file
           description: Plain FASTA with LF line endings
           pattern: "*.{fa,fasta}"
@@ -40,7 +40,7 @@ output:
     - - meta:
           type: map
           description: Groovy Map with reference information
-      - ${fasta.name - ~/\.gz$/}.fai:
+      - ${fasta.toString().tokenize('/')[-1] - ~/\.gz$/}.fai:
           type: file
           description: samtools faidx index of the cleaned FASTA
           pattern: "*.fai"

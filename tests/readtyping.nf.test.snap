@@ -21,6 +21,9 @@
                 "NANOPLOT": {
                     "NanoPlot": "1.48.0"
                 },
+                "PREPARE_REFERENCE": {
+                    "samtools": 1.25
+                },
                 "SAMTOOLS_COVERAGE": {
                     "samtools": 1.25
                 },
@@ -35,9 +38,9 @@
                 }
             }
         ],
-        "timestamp": "2026-12-01T11:26:16.429441367",
+        "timestamp": "2026-12-12T01:45:35.320935572",
         "meta": {
-            "nf-test": "0.9.4",
+            "nf-test": "0.9.5",
             "nextflow": "26.10.5"
         }
     },
@@ -59,6 +62,9 @@
                 "NANOPLOT": {
                     "NanoPlot": "1.48.0"
                 },
+                "PREPARE_REFERENCE": {
+                    "samtools": 1.25
+                },
                 "SAMTOOLS_COVERAGE": {
                     "samtools": 1.25
                 },
@@ -73,9 +79,9 @@
                 }
             }
         ],
-        "timestamp": "2026-12-01T11:24:44.379710544",
+        "timestamp": "2026-12-12T01:42:20.563897936",
         "meta": {
-            "nf-test": "0.9.4",
+            "nf-test": "0.9.5",
             "nextflow": "26.10.5"
         }
     }

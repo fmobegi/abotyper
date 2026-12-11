@@ -57,6 +57,9 @@
                 "NANOPLOT": {
                     "NanoPlot": "1.48.0"
                 },
+                "PREPARE_REFERENCE": {
+                    "samtools": 1.25
+                },
                 "SAMTOOLS_COVERAGE": {
                     "samtools": 1.25
                 },
@@ -612,9 +615,9 @@
                 "  haplotypes with novel coding variants: 0 (see ABO_novel_variants.tsv)"
             ]
         ],
-        "timestamp": "2026-12-01T12:13:25.410572258",
+        "timestamp": "2026-12-12T01:32:43.950308986",
         "meta": {
-            "nf-test": "0.9.4",
+            "nf-test": "0.9.5",
             "nextflow": "26.10.5"
         }
     }
