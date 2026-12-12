@@ -21,6 +21,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - nf-core modules updated to their current versions (metadata and test files only; no module code changed), and
   the `utils_nfcore_pipeline` and `utils_nfschema_plugin` subworkflows updated. These need nf-schema 3.0.0, so the
   pipeline now requires Nextflow `>=26.04.0` (was `>=25.10.4`); CI tests `26.04.0` and `latest-everything`.
+- abotyper-core 0.5.1 in the `abotypercore/*` modules: ISBT allele table release 22, and per-position calls for O
+  alleles that carry the B-defining changes. Until its Bioconda build is out, the modules install it from PyPI on top
+  of the same conda-forge packages the Bioconda build uses, in Seqera Containers images built with
+  `nf-core modules containers create`.
 - Container configuration files regenerated with `nf-core pipelines lint`: `PREPARE_REFERENCE` takes its container
   and conda environment from its module.
 
@@ -30,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | --------- | ----------- | ----------- |
 | Nextflow  | `>=25.10.4` | `>=26.04.0` |
 | nf-schema | 2.7.3       | 3.0.0       |
+| abotyper-core | 0.4.1 | 0.5.1 |
 
 ### `Removed`
 

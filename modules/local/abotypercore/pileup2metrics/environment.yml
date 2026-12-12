@@ -3,4 +3,14 @@ channels:
   - conda-forge
   - bioconda
 dependencies:
-  - bioconda::abotyper-core=0.4.1
+  # abotyper-core 0.5.1 from PyPI until its Bioconda build is out; its dependencies come from conda-forge,
+  # as in the Bioconda package. Then: bioconda::abotyper-core=0.5.1
+  - conda-forge::numpy=2.5.5
+  - conda-forge::openpyxl=3.1.5
+  - conda-forge::pandas=3.1.1
+  - conda-forge::pip=25.3
+  - conda-forge::python=3.15.2
+  - conda-forge::pyyaml=6.0.3
+  - conda-forge::xlsxwriter=3.2.9
+  - pip:
+      - abotyper-core==0.5.1

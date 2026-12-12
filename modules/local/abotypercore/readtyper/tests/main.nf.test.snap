@@ -113,14 +113,14 @@
                     [
                         "ABOTYPERCORE_READTYPER",
                         "abotyper-core",
-                        "0.4.1"
+                        "0.5.1"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-01T10:36:24.722475976",
+        "timestamp": "2026-12-12T10:17:25.683689799",
         "meta": {
-            "nf-test": "0.9.4",
+            "nf-test": "0.9.5",
             "nextflow": "26.10.5"
         }
     },
@@ -147,7 +147,7 @@
                     [
                         "ABOTYPERCORE_READTYPER",
                         "abotyper-core",
-                        "0.4.1"
+                        "0.5.1"
                     ]
                 ],
                 "haplotypes": [
@@ -170,14 +170,14 @@
                     [
                         "ABOTYPERCORE_READTYPER",
                         "abotyper-core",
-                        "0.4.1"
+                        "0.5.1"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-01T10:36:31.403674286",
+        "timestamp": "2026-12-12T10:17:36.637158075",
         "meta": {
-            "nf-test": "0.9.4",
+            "nf-test": "0.9.5",
             "nextflow": "26.10.5"
         }
     }

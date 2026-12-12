@@ -23,8 +23,8 @@ process ABOTYPERCORE_PILEUP2METRICS {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/29/2940cf2c699856e950dec959665c37d18e9db61d9a8189c3266298571999fe24/data'
-        : 'community.wave.seqera.io/library/abotyper-core:0.4.1--b514d32455c1eab3'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/08/0842680313a101cf29eb79d1e0ca9248eef722f03e749ee8f831fb8e99f979c9/data'
+        : 'community.wave.seqera.io/library/numpy_openpyxl_pandas_pip_pruned:5ca73cff9981b370'}"
 
     input:
     // staged in clair3/ so its name (<id>.AlignmentStatistics.tsv) does not collide with the

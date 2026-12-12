@@ -6,7 +6,7 @@
                     {
                         "id": "ABO_AB_barcode02"
                     },
-                    "ABO_AB_barcode02.AlignmentStatistics.tsv:md5,79b4721e4e375791ff710d058803d903"
+                    "ABO_AB_barcode02.AlignmentStatistics.tsv:md5,22eff82e3258abc801922f20cf108265"
                 ]
             ],
             [
@@ -22,7 +22,7 @@
                     {
                         "id": "ABO_AB_barcode02"
                     },
-                    "ABO_AB_barcode02.concordance.tsv:md5,9a0a23bcce3ffb75aa5308a11f3017e2"
+                    "ABO_AB_barcode02.concordance.tsv:md5,9e9f1c82acb27084f92c746f63ffaf0d"
                 ]
             ],
             {
@@ -30,15 +30,15 @@
                     [
                         "ABOTYPERCORE_PILEUP2METRICS",
                         "abotyper-core",
-                        "0.4.1"
+                        "0.5.1"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-11-17T21:05:28.371587768",
+        "timestamp": "2026-12-12T10:16:34.39498677",
         "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "26.10.6"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
         }
     },
     "abotyper - ABO_AB_barcode02 - stub": {
@@ -80,7 +80,7 @@
                     [
                         "ABOTYPERCORE_PILEUP2METRICS",
                         "abotyper-core",
-                        "0.4.1"
+                        "0.5.1"
                     ]
                 ],
                 "concordance": [
@@ -119,15 +119,15 @@
                     [
                         "ABOTYPERCORE_PILEUP2METRICS",
                         "abotyper-core",
-                        "0.4.1"
+                        "0.5.1"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-11-17T21:06:16.942930737",
+        "timestamp": "2026-12-12T10:16:53.446978486",
         "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "26.10.6"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
         }
     },
     "abotyper - ABO_AB_barcode02 - Clair3 produced nothing (BAM pileup only)": {

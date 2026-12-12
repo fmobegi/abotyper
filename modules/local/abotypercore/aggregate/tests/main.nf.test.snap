@@ -9,15 +9,15 @@
                     [
                         "ABOTYPERCORE_AGGREGATE",
                         "abotyper-core",
-                        "0.4.1"
+                        "0.5.1"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-11-17T21:00:27.101269996",
+        "timestamp": "2026-12-12T10:14:34.169446773",
         "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "26.10.6"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
         }
     },
     "abotyper - two samples compiled - stub": {
@@ -51,7 +51,7 @@
                     [
                         "ABOTYPERCORE_AGGREGATE",
                         "abotyper-core",
-                        "0.4.1"
+                        "0.5.1"
                     ]
                 ],
                 "csv": [
@@ -79,7 +79,7 @@
                     [
                         "ABOTYPERCORE_AGGREGATE",
                         "abotyper-core",
-                        "0.4.1"
+                        "0.5.1"
                     ]
                 ],
                 "xls": [
@@ -87,9 +87,9 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-01T10:21:18.207819359",
+        "timestamp": "2026-12-12T10:15:28.828312526",
         "meta": {
-            "nf-test": "0.9.4",
+            "nf-test": "0.9.5",
             "nextflow": "26.10.5"
         }
     }

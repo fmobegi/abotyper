@@ -19,25 +19,25 @@
         "content": [
             {
                 "ABOTYPERCORE_AGGREGATE": {
-                    "abotyper-core": "0.4.1"
+                    "abotyper-core": "0.5.1"
                 },
                 "ABOTYPERCORE_CLAIR2HAPLOTYPES": {
-                    "abotyper-core": "0.4.1"
+                    "abotyper-core": "0.5.1"
                 },
                 "ABOTYPERCORE_CLAIR2METRICS": {
-                    "abotyper-core": "0.4.1"
+                    "abotyper-core": "0.5.1"
                 },
                 "ABOTYPERCORE_PANELTOBED": {
-                    "abotyper-core": "0.4.1"
+                    "abotyper-core": "0.5.1"
                 },
                 "ABOTYPERCORE_PILEUP2METRICS": {
-                    "abotyper-core": "0.4.1"
+                    "abotyper-core": "0.5.1"
                 },
                 "ABOTYPERCORE_PREDICTPHENOTYPE": {
-                    "abotyper-core": "0.4.1"
+                    "abotyper-core": "0.5.1"
                 },
                 "ABOTYPERCORE_READTYPER": {
-                    "abotyper-core": "0.4.1"
+                    "abotyper-core": "0.5.1"
                 },
                 "BCFTOOLS_NORM": {
                     "bcftools": 1.25
@@ -597,8 +597,8 @@
                 "Panel version: 2.3.0",
                 "Panel source: nf-core/abotyper legacy panel (v1.2.0) + ISBT ABO allele table v9",
                 "ISBT ABO allele table: v9 (blooddatabase.isbtweb.org/system/ABO)",
-                "ISBT table checked: 2026-10-16",
-                "ISBT table release date: not stated in the table file; set from the ISBT database release notes",
+                "ISBT table checked: 2026-12-12",
+                "ISBT table release date: 2026-12-01 (ISBT release 22)",
                 "Samples: 10   flagged REVIEW: 0 (0.0%)",
                 "Evidence (Clair3 + BAM pileup):",
                 "       9  CLAIR3+BAM",
@@ -615,7 +615,7 @@
                 "  haplotypes with novel coding variants: 0 (see ABO_novel_variants.tsv)"
             ]
         ],
-        "timestamp": "2026-12-12T01:32:43.950308986",
+        "timestamp": "2026-12-12T10:29:44.985929012",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.5"

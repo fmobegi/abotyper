@@ -7,15 +7,15 @@
                     [
                         "ABOTYPERCORE_PANELTOBED",
                         "abotyper-core",
-                        "0.4.1"
+                        "0.5.1"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-11-15T21:30:15.740230297",
+        "timestamp": "2026-12-12T10:16:14.725018783",
         "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "26.10.6"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
         }
     },
     "abotyper - panel yaml -> BED - stub": {
@@ -28,7 +28,7 @@
                     [
                         "ABOTYPERCORE_PANELTOBED",
                         "abotyper-core",
-                        "0.4.1"
+                        "0.5.1"
                     ]
                 ],
                 "bed": [
@@ -38,15 +38,15 @@
                     [
                         "ABOTYPERCORE_PANELTOBED",
                         "abotyper-core",
-                        "0.4.1"
+                        "0.5.1"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-11-15T21:30:47.350382978",
+        "timestamp": "2026-12-12T10:16:23.649899371",
         "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "26.10.6"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
         }
     }
 }

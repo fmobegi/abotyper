@@ -22,7 +22,7 @@
                     [
                         "ABOTYPERCORE_PREDICTPHENOTYPE",
                         "abotyper-core",
-                        "0.4.1"
+                        "0.5.1"
                     ]
                 ],
                 "log": [
@@ -45,15 +45,15 @@
                     [
                         "ABOTYPERCORE_PREDICTPHENOTYPE",
                         "abotyper-core",
-                        "0.4.1"
+                        "0.5.1"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-11-17T21:07:07.070218342",
+        "timestamp": "2026-12-12T10:17:15.049138356",
         "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "26.10.6"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
         }
     },
     "abotyper - ABO_AB_barcode02 - metrics + coverage -> ABOPhenotype report": {
@@ -71,15 +71,15 @@
                     [
                         "ABOTYPERCORE_PREDICTPHENOTYPE",
                         "abotyper-core",
-                        "0.4.1"
+                        "0.5.1"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-11-17T21:06:44.262276",
+        "timestamp": "2026-12-12T10:17:05.393349714",
         "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "26.10.6"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
         }
     }
 }
