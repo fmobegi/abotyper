@@ -16,6 +16,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A warning when Clair3 produces no VCF for 10% or more of the samples sent to it: those samples are typed from the BAM pileup alone and sent to REVIEW, and failures in that many samples usually share one cause. (The run still stops when Clair3 fails for every sample.)
 - `.gitattributes`: text files are checked out with LF line endings on every platform.
 
+### `Changed`
+
+- nf-core modules updated to their current versions (metadata and test files only; no module code changed), and
+  the `utils_nfcore_pipeline` and `utils_nfschema_plugin` subworkflows updated. These need nf-schema 3.0.0, so the
+  pipeline now requires Nextflow `>=26.04.0` (was `>=25.10.4`); CI tests `26.04.0` and `latest-everything`.
+- Container configuration files regenerated with `nf-core pipelines lint`: `PREPARE_REFERENCE` takes its container
+  and conda environment from its module.
+
+### `Dependencies`
+
+| Tool      | Old version | New version |
+| --------- | ----------- | ----------- |
+| Nextflow  | `>=25.10.4` | `>=26.04.0` |
+| nf-schema | 2.7.3       | 3.0.0       |
+
 ### `Removed`
 
 - `--abo_reference_fai`: the index is now built from the reference FASTA in each run, so it always matches it.
@@ -23,7 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### `Fixed`
 
 - Clair3's calls are used for samples close to the reference: Clair3 writes no gVCF when it stops early (no candidate for its full-alignment step, for example A1/A1 or homozygous O.01.01), and these samples were typed from the BAM pileup alone. `ABOTYPERCORE_CLAIR2METRICS` now reads Clair3's VCF when there is no gVCF, and the run-time warnings and the "Clair3 failed for every sample" check look for the VCF.
-- The AWS full-test launch config loads `nf-schema@2.7.3` next to `nf-slack`, so the plugin version is no longer dropped (nf-core/tools#4487) ([#86](https://github.com/nf-core/abotyper/pull/86)).
+- The AWS full-test launch config loads `nf-schema` next to `nf-slack`, so the plugin version is no longer dropped (nf-core/tools#4487) ([#86](https://github.com/nf-core/abotyper/pull/86)).
 
 ## v1.0.0 - [2026-11-30]
 
